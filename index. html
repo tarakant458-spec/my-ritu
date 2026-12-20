@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Ritu ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#fce7f3;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+.app{
+width:100%;
+max-width:430px;
+height:100vh;
+background:white;
+display:flex;
+flex-direction:column;
+}
+header{
+background:#ec4899;
+color:white;
+padding:20px;
+font-size:22px;
+font-weight:bold;
+}
+.status{font-size:12px;font-weight:normal;margin-top:5px}
+#messages{
+flex:1;
+padding:18px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+.msg{
+padding:12px 15px;
+border-radius:18px;
+max-width:80%;
+font-size:15px;
+}
+.bot{background:#fce7f3;align-self:flex-start}
+.user{background:#ec4899;color:white;align-self:flex-end}
+form{
+display:flex;
+padding:12px;
+gap:8px;
+border-top:1px solid #eee;
+}
+input{
+flex:1;
+padding:13px;
+border:1px solid #ddd;
+border-radius:25px;
+outline:none;
+}
+button{
+background:#ec4899;
+color:white;
+border:0;
+border-radius:25px;
+padding:12px 20px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>❤️ My Ritu
+<div class="status">Your special AI companion</div>
+</header>
+<div id="messages">
+<div class="msg bot">Hello! ❤️ Main Ritu hoon. Tum kaise ho?</div>
+</div>
+<form id="chat">
+<input id="message" placeholder="Ritu se baat karo..." required>
+<button type="submit">Send</button>
+</form>
+</div>
+<script>
+const form=document.getElementById("chat");
+const input=document.getElementById("message");
+const messages=document.getElementById("messages");
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+let text=input.value.trim();
+if(!text)return;
+let user=document.createElement("div");
+user.className="msg user";
+user.textContent=text;
+messages.appendChild(user);
+input.value="";
+let reply=document.createElement("div");
+reply.className="msg bot";
+reply.textContent="Main tumhari baat sun rahi hoon ❤️";
+messages.appendChild(reply);
+messages.scrollTop=messages.scrollHeight;
+});
+</script>
+</body>
+</html>
